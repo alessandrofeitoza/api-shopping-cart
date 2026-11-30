@@ -2,9 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Infrastructure\Http\Controllers\Web\HomeController;
 use Illuminate\Support\Facades\Route;
-use Illuminate\View\View;
 
-Route::get('/', function (): View {
-    return view('welcome');
-});
+Route::get('/', [HomeController::class, 'index'])->name('home');
